@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}文章列表{% endblock %}
+
+{% block content %}
+<h1>漏洞版博客</h1>
+<form class="row g-2 mb-3">
+  <div class="col-auto">
+    <input type="text" class="form-control" name="q" value="{{ keyword }}" placeholder="搜索关键字">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-light bg-danger">搜索（易注入）</button>
+  </div>
+</form>
+<div class="list-group">
+  {% for post in posts %}
+  <a class="list-group-item list-group-item-action" href="{{ url_for('post_detail', post_id=post['id']) }}">
+    <h5>{{ post['title']|safe }}</h5>
+    <p class="mb-0 text-muted">{{ post['content'][:120]|safe }}...</p>
+  </a>
+  {% else %}
+  <div class="list-group-item">暂无文章</div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
+
+

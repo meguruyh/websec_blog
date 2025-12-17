@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}登录{% endblock %}
+
+{% block content %}
+<h2>用户登录</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">用户名</label>
+    <input class="form-control" name="username" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">密码</label>
+    <input type="password" class="form-control" name="password" required>
+  </div>
+  <button class="btn btn-danger" type="submit">登录（存在SQL注入）</button>
+</form>
+{% endblock %}
+
+
+
+

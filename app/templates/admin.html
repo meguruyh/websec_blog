@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}后台管理{% endblock %}
+
+{% block content %}
+<h2>后台管理</h2>
+<ul class="list-group">
+  <li class="list-group-item"><a href="{{ url_for('category.list_categories') }}">管理分类</a></li>
+  <li class="list-group-item"><a href="{{ url_for('post.index') }}">管理文章</a></li>
+</ul>
+{% endblock %}
